@@ -28,6 +28,6 @@ Serve the contents of `dist/` on any static hosting platform. The existing priva
 
 ## Review status
 
-Donation and enquiry controls are previews only. Optional Stripe sandbox links support one-off test checkouts in USD, GBP and NGN, and a $10 USD monthly test checkout; other monthly amounts do not have a checkout yet. No real money is collected. One-off amounts and preferred causes are not passed to Stripe, and no Gift Aid declaration is collected. Use Stripe test cards only. Complete and verify the remaining payment flows, receiving arrangements, policies and Stripe activation before a live launch.
+Donation and enquiry controls are previews only. Optional Stripe sandbox links support one-off test checkouts in USD, GBP and NGN, and fixed monthly test checkouts for each regional preset; custom monthly amounts do not have a checkout. No real money is collected. One-off amounts and preferred causes are not passed to Stripe, and no Gift Aid declaration is collected. Use Stripe test cards only. Complete and verify the payment flows, receiving arrangements, policies and Stripe activation before a live launch.
 
 UK and Nigeria initiatives are presented as developing plans. US housing feasibility and operational targets are not claims of confirmed project approvals, current service capacity or achieved results. Verify registrations, policies, supplier arrangements, contacts and permissions before a public launch.
