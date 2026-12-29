@@ -18,6 +18,11 @@ dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog()});
 dialog.addEventListener('close',()=>{if(returnFocus instanceof HTMLElement&&document.contains(returnFocus))returnFocus.focus()});
 
 let country='usa',region=REGION_CONFIG.usa,amount=region.defaultAmount,frequency='one-off',currentFilter='all';
+const sandboxLinks={
+ usa:{'one-off':'https://buy.stripe.com/test_14A14p7gEexmfjk1Jl3ZK02',monthly:{10:'https://buy.stripe.com/test_4gMaEZ1WkgFuefgbjV3ZK03'}},
+ uk:{'one-off':'https://buy.stripe.com/test_3cI3cxfNa74U7QS87J3ZK00',monthly:{}},
+ nigeria:{'one-off':'https://buy.stripe.com/test_9B6dRb9oM9d2dbc2Np3ZK01',monthly:{}}
+};
 const custom=q('#custom-amount'),fund=q('#fund'),gift=q('#gift-aid-value'),pledge=q('#pledge-button');
 const money=(n,r=region)=>new Intl.NumberFormat(r.locale,{style:'currency',currency:r.currency,minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:Number.isInteger(n)?0:2}).format(n);
 function setImage(id,photo){const element=q('#'+id);element.src='assets/'+photo[0];element.alt=photo[1]}
@@ -90,7 +95,9 @@ pledge.addEventListener('click',()=>{
  if(pledge.disabled)return;const cause=fund.options[fund.selectedIndex].textContent;
  const estimate=country==='uk'?'<p>Potential Gift Aid if eligible and available: '+money(amount*.25)+'</p>':'';
  const taxInfo=country==='uk'?'No Gift Aid declaration is being made.':'No tax deduction or other tax relief is represented.';
- openDialog('<p class="dialog-eyebrow">'+escapeHtml(region.label)+' · Illustrative donation journey</p><h2 id="dialog-title">Your support preview</h2><div class="dialog-summary"><strong>'+money(amount)+(frequency==='monthly'?' per month':' one-off')+'</strong><p>Country: '+escapeHtml(region.label)+' · '+region.currency+'</p><p>Preferred cause: '+escapeHtml(cause)+'</p>'+estimate+'</div><p>This preview is not a donation, accepted pledge or payment authorisation. '+taxInfo+' Giving will be enabled only after the legal receiving entity, payment and banking arrangements are confirmed.</p><div class="dialog-actions"><button class="button primary" id="save-support">Download support summary</button><button class="button outline" id="return-support">Close preview</button></div>');
+ const testLink=frequency==='one-off'?sandboxLinks[country]['one-off']:sandboxLinks[country].monthly[amount];
+ const testCheckout=testLink?'<p><strong>Stripe sandbox test only:</strong> No real money is collected. Use test card details only. '+(frequency==='one-off'?'Enter your test amount and select '+escapeHtml(region.currency)+' in Stripe; the amount and preferred cause above are not transferred.':'The preferred cause above is not transferred. Confirm the currency and monthly amount in Stripe.')+'</p><p><a class="button outline" href="'+escapeHtml(testLink)+'" target="_blank" rel="noopener noreferrer">Open Stripe test checkout</a></p>':'<p>Stripe test checkout is not yet available for this monthly amount.</p>';
+ openDialog('<p class="dialog-eyebrow">'+escapeHtml(region.label)+' · Illustrative donation journey</p><h2 id="dialog-title">Your support preview</h2><div class="dialog-summary"><strong>'+money(amount)+(frequency==='monthly'?' per month':' one-off')+'</strong><p>Country: '+escapeHtml(region.label)+' · '+region.currency+'</p><p>Preferred cause: '+escapeHtml(cause)+'</p>'+estimate+'</div><p>This preview is not a donation, accepted pledge or payment authorisation. '+taxInfo+' Giving will be enabled only after the legal receiving entity, payment and banking arrangements are confirmed.</p>'+testCheckout+'<div class="dialog-actions"><button class="button primary" id="save-support">Download support summary</button><button class="button outline" id="return-support">Close preview</button></div>');
  q('#return-support').onclick=closeDialog;
  q('#save-support').onclick=()=>download('globle-'+country+'-support-preview.txt','G.L.O.B.L.E. Solutions — support preview\n\nCountry: '+region.label+'\nAmount: '+money(amount)+' ('+frequency+')\nPreferred cause: '+cause+(country==='uk'?'\nPotential Gift Aid if eligible: '+money(amount*.25):'')+'\n\nIllustration only. No money taken or commitment made. '+taxInfo);
 });
