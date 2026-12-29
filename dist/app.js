@@ -19,9 +19,9 @@ dialog.addEventListener('close',()=>{if(returnFocus instanceof HTMLElement&&docu
 
 let country='usa',region=REGION_CONFIG.usa,amount=region.defaultAmount,frequency='one-off',currentFilter='all';
 const sandboxLinks={
- usa:{'one-off':'https://buy.stripe.com/test_14A14p7gEexmfjk1Jl3ZK02',monthly:{10:'https://buy.stripe.com/test_4gMaEZ1WkgFuefgbjV3ZK03'}},
- uk:{'one-off':'https://buy.stripe.com/test_3cI3cxfNa74U7QS87J3ZK00',monthly:{}},
- nigeria:{'one-off':'https://buy.stripe.com/test_9B6dRb9oM9d2dbc2Np3ZK01',monthly:{}}
+ usa:{'one-off':'https://buy.stripe.com/test_14A14p7gEexmfjk1Jl3ZK02',monthly:{10:'https://buy.stripe.com/test_4gMaEZ1WkgFuefgbjV3ZK03',25:'https://buy.stripe.com/test_00w9AVdF2cpegno73F3ZK05',50:'https://buy.stripe.com/test_14A28tcAY4WM8UWgEf3ZK06',100:'https://buy.stripe.com/test_eVq14p9oM2OE4EG73F3ZK07'}},
+ uk:{'one-off':'https://buy.stripe.com/test_3cI3cxfNa74U7QS87J3ZK00',monthly:{10:'https://buy.stripe.com/test_cNi6oJdF2ah66MObjV3ZK04',25:'https://buy.stripe.com/test_aFa7sN7gE1KAb3487J3ZK08',50:'https://buy.stripe.com/test_8x228tgRecpe7QSew73ZK09',100:'https://buy.stripe.com/test_4gMbJ3cAY3SIfjk9bN3ZK0a'}},
+ nigeria:{'one-off':'https://buy.stripe.com/test_9B6dRb9oM9d2dbc2Np3ZK01',monthly:{2500:'https://buy.stripe.com/test_14A3cxdF260Q6MO2Np3ZK0b',5000:'https://buy.stripe.com/test_cNi3cx58wdti3ACafR3ZK0c',10000:'https://buy.stripe.com/test_dRm28t8kIbla1suafR3ZK0d',25000:'https://buy.stripe.com/test_8x23cx9oMgFuefgew73ZK0e'}}
 };
 const custom=q('#custom-amount'),fund=q('#fund'),gift=q('#gift-aid-value'),pledge=q('#pledge-button');
 const money=(n,r=region)=>new Intl.NumberFormat(r.locale,{style:'currency',currency:r.currency,minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:Number.isInteger(n)?0:2}).format(n);
