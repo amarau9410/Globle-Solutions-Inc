@@ -53,7 +53,7 @@ const REGION_CONFIG = {
     contactDetail:'US contact details are sourced from the supplied December 2, 2026 housing proposal. Enquiries prepared in this website are downloadable drafts only and are not transmitted.',
     contactCards:[['Founder, Executive Director & CEO','Mark Stephen Smith Jr.'],['Corporate headquarters','Long Beach, California'],['Regional operations hub','Murrieta, California'],['Organisation enquiry email','globalsolutionsinc@gmail.com'],['Main office (provided)','(840) 216-4730']],
     footer:'US parent organisation based in California. Corporate identifiers and tax-exempt status from supplied materials have not been independently verified.',
-    govIntro:'The US executive directive establishes five departmental mandates, board accountability, donor stewardship, workforce safety and applicable regulatory filings. All operational targets are forward-looking.'
+    govIntro:'The US executive directive establishes five departmental mandates, board accountability, donor stewardship, workforce safety and applicable regulatory filings. All operational targets are forward-looking. An organisation-supplied IRS notice dated July 23, 2024 shows an EIN was assigned to Globle Solutions Inc. An organisation-supplied Form 1023-EZ is an application for recognition of tax exemption, not an IRS determination. Neither tax-exempt status nor the documents have been independently verified here.'
   },
   uk:{
     label:'United Kingdom',short:'UK',flag:'🇬🇧',locale:'en-GB',currency:'GBP',symbol:'£',amounts:[10,25,50,100],defaultAmount:25,maxAmount:100000,
